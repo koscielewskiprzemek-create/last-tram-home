@@ -149,7 +149,7 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #ffffff55}
  <div class="pane" id="t-how"><div class="how">
   <p><b>Move</b> with WASD or the arrow keys. On a phone, press anywhere and drag. Your weapons fire on their own.</p>
   <p><b>Forint coins</b> give XP. Every level you choose one of three upgrades. Press <b>R</b> to reroll if you have rerolls.</p>
-  <p><b>Signature weapon.</b> Every hero has their own weapon (Kuba throws pierogi, Feri drives the tram…). It does not use a slot, and you upgrade it like any other weapon: 2 pierogi, 3 pierogi…</p><p><b>8 slots.</b> Other weapons and bonuses share eight slots, so choose what to build.</p>
+  <p><b>Signature weapon.</b> Every hero throws something of their own: Kuba throws pierogi, Feri tram tickets, Kati rubber ducks, Bem bácsi Rubik’s cubes… It does not use a slot, and you upgrade it like any other weapon: 2 pierogi, 3 pierogi…</p><p><b>8 slots.</b> Other weapons and bonuses share eight slots, so choose what to build.</p>
   <p><b>Evolution.</b> Weapons go up to level 10. The first weapon to reach level 10 evolves into a much stronger form. Only one evolution per night, so choose your favourite.</p>
   <p><b>Diamonds</b> stay after the night ends. 10 diamonds open a loot box with a new hero. Every 250-kill combo also gives a diamond.</p>
   <p><b>Gold</b> buys permanent upgrades in the shop: more HP, damage, luck, rerolls and a revive.</p>
@@ -214,26 +214,32 @@ const IC={
  krowki:'<path d="M18 24l-12-6v28l12-6zM46 24l12-6v28l-12-6z" fill="#e9dcc2"/><rect x="16" y="22" width="32" height="20" rx="3" fill="#fff"/><rect x="16" y="28" width="32" height="8" fill="#e03a2b"/>',
  scarf:'<path d="M12 18c10 6 30 6 40 0v12c-10 6-30 6-40 0z" fill="#e03a2b"/><path d="M12 22c10 6 30 6 40 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M38 30l4 26h-10l-2-24z" fill="#e03a2b"/><path d="M33 40h8M33 48h9" stroke="#fff" stroke-width="3"/>',
  makos:'<path d="M8 38c0-14 48-14 48 0 0 8-48 8-48 0z" fill="#e8c88a"/><path d="M12 34c4-8 36-8 40 0" stroke="#3a3550" stroke-width="7" fill="none" stroke-dasharray="2 3"/><g fill="#3a3550"><circle cx="20" cy="30" r="1.5"/><circle cx="34" cy="27" r="1.5"/><circle cx="44" cy="30" r="1.5"/></g>',
+ bejgli:'<rect x="6" y="20" width="44" height="24" rx="12" fill="#b8742a"/><rect x="6" y="20" width="44" height="8" rx="4" fill="#d99a4a"/><circle cx="48" cy="32" r="13" fill="#e8c27a"/><path d="M48 32a2 2 0 1 1 3 1a5 5 0 1 1-8-2a8 8 0 1 1 13 6" stroke="#3a3550" stroke-width="3" fill="none"/>',
+ ticket:'<g transform="rotate(-15 32 32)"><rect x="6" y="18" width="52" height="28" rx="3" fill="#ffd21f"/><rect x="6" y="24" width="52" height="6" fill="#1d3b66"/><g fill="#0b1630"><circle cx="46" cy="38" r="2.6"/><circle cx="52" cy="38" r="2.6"/></g><text x="12" y="42" font-family="Arial" font-weight="700" font-size="10" fill="#1d3b66">TRAM</text></g>',
+ amber:'<path d="M32 6l18 12 4 22-22 18-22-18 4-22z" fill="#f0a020"/><path d="M32 6l18 12-18 8-18-8z" fill="#ffd27a"/><path d="M10 40l22-14 22 14-22 18z" fill="#c87010" opacity=".7"/><circle cx="25" cy="18" r="3" fill="#fff" opacity=".85"/>',
+ candy:'<path d="M16 32L4 20v24zM48 32l12-12v24z" fill="#e03a2b"/><rect x="14" y="20" width="36" height="24" rx="8" fill="#fbf4e6"/><rect x="14" y="28" width="36" height="8" fill="#e03a2b"/><text x="32" y="34.5" font-family="Arial" font-weight="700" font-size="7" text-anchor="middle" fill="#fff">KRÓWKA</text>',
+ duck:'<ellipse cx="28" cy="42" rx="22" ry="14" fill="#ffd21f"/><path d="M8 36q-2-8 6-8" fill="#ffd21f"/><circle cx="42" cy="22" r="12" fill="#ffd21f"/><path d="M52 21l11 3-11 5z" fill="#f08a1c"/><circle cx="45" cy="18" r="2.4" fill="#111"/><path d="M16 40q10 8 22 0" stroke="#e0b000" stroke-width="3" fill="none"/>',
  heal:'<ellipse cx="32" cy="36" rx="25" ry="16" fill="#c98a33"/><ellipse cx="32" cy="33" rx="25" ry="15" fill="#e3a94e"/><path d="M32 22v20M22 32h20" stroke="#e03a2b" stroke-width="7" stroke-linecap="round"/>',
  gold:'<circle cx="32" cy="32" r="24" fill="#e0a81a"/><circle cx="32" cy="32" r="19" fill="#ffd21f"/><text x="32" y="40" font-family="Arial" font-weight="700" font-size="20" text-anchor="middle" fill="#a06a00">Ft</text>',
  dia:'<path d="M32 6l20 18-20 34-20-34z" fill="#4fe3ff"/><path d="M12 24h40L32 6z" fill="#b8f6ff"/><path d="M32 58L22 24h20z" fill="#2bb8e0"/><path d="M24 14l4 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
  trophy:'<path d="M18 10h28v12a14 14 0 0 1-28 0z" fill="#ffd21f"/><path d="M18 14H8c0 10 6 14 12 14M46 14h10c0 10-6 14-12 14" stroke="#ffd21f" stroke-width="4" fill="none"/><rect x="28" y="34" width="8" height="12" fill="#e0a81a"/><rect x="18" y="46" width="28" height="8" rx="2" fill="#e0a81a"/>'
 };
+IC.chili=IC.paprika;IC.cubes=IC.rubik;IC.donut=IC.paczek;
 const svg=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${IC[k]||''}</svg>`;
 const crateSVG=id=>`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><pattern id="zt${id}" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#c9661f"/><path d="M0 6l5-6 5 6-5 6zM10 6l5-6 5 6-5 6z" fill="#ffd21f"/><path d="M5 6l2-3 3 3-3 3z" fill="#2f8f4e"/></pattern><radialGradient id="gl${id}"><stop offset="0" stop-color="#4fe3ff" stop-opacity=".6"/><stop offset="1" stop-color="#4fe3ff" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="110" r="95" fill="url(#gl${id})"/><ellipse cx="100" cy="176" rx="70" ry="10" fill="#000" opacity=".35"/><path d="M30 80h140v90H30z" fill="url(#zt${id})"/><path d="M30 80h140v90H30z" fill="none" stroke="#5a2a0a" stroke-width="5"/><path d="M22 62h156v26H22z" fill="#2f8f4e"/><path d="M22 62h156v26H22z" fill="none" stroke="#163a24" stroke-width="5"/><rect x="88" y="62" width="24" height="108" fill="#ffd21f"/><rect x="22" y="70" width="156" height="10" fill="#ffd21f"/><path d="M100 62c-20-30-46-20-36-6 6 8 26 8 36 6zM100 62c20-30 46-20 36-6-6 8-26 8-36 6z" fill="#e03a2b"/><circle cx="100" cy="62" r="9" fill="#ffd21f"/><path d="M100 115l12 12-12 18-12-18z" fill="#4fe3ff" stroke="#fff" stroke-width="2"/></svg>`;
 
 /* ================= content ================= */
 const CH=[
  {id:'kuba',n:'Kuba',from:'Kraków',r:'common',w:'pierogi',perk:'+15% max HP',mod:{hp:1.15},look:{shirt:'#e03a2b',hair:'#6b3e1f',scarf2:1}},
- {id:'reka',n:'Réka',from:'Budapest',r:'common',w:'paprika',perk:'+12% move speed',mod:{spd:1.12},look:{shirt:'#2f8f4e',hair:'#2a1a12',pony:1}},
- {id:'bem',n:'Bem bácsi',from:'Budapest',r:'common',w:'rubik',perk:'+12% damage',mod:{dmg:1.12},look:{shirt:'#3d3a36',hair:'#f2f2f2',beard:'#f2f2f2',hat:'#2a2723'}},
- {id:'halina',n:'Pani Halina',from:'Kraków',r:'rare',w:'paczek',perk:'+25% pickup range',mod:{mag:1.25},look:{shirt:'#e03a2b',hair:'#8a4b2a',bun:1,glasses:1}},
+ {id:'reka',n:'Réka',from:'Budapest',r:'common',w:'chili',perk:'+12% move speed',mod:{spd:1.12},look:{shirt:'#2f8f4e',hair:'#2a1a12',pony:1}},
+ {id:'bem',n:'Bem bácsi',from:'Budapest',r:'common',w:'cubes',perk:'+12% damage',mod:{dmg:1.12},look:{shirt:'#3d3a36',hair:'#f2f2f2',beard:'#f2f2f2',hat:'#2a2723'}},
+ {id:'halina',n:'Pani Halina',from:'Kraków',r:'rare',w:'donut',perk:'+25% pickup range',mod:{mag:1.25},look:{shirt:'#e03a2b',hair:'#8a4b2a',bun:1,glasses:1}},
  {id:'laci',n:'Laci',from:'Budapest',r:'rare',w:'langos',perk:'Regenerates 1 HP per second',mod:{regen:1},look:{shirt:'#ffd21f',hair:'#3a2618',cap:'#e03a2b'}},
- {id:'erzsi',n:'Erzsi néni',from:'Budapest',r:'epic',w:'pin',perk:'Takes 2 less damage per hit',mod:{armor:2},look:{shirt:'#2f7a55',kerchief:'#e03a2b',hair:'#cfc6bb'}},
- {id:'feri',n:'Feri the tram driver',from:'Budapest',r:'epic',w:'tram',perk:'Weapons recharge 15% faster',mod:{cd:.85},look:{shirt:'#1d3b66',cap:'#ffd21f',hair:'#555',mous:1}},
- {id:'zofia',n:'Zofia',from:'Gdańsk',r:'epic',w:'wave',perk:'+20% weapon area',mod:{area:1.2},look:{shirt:'#4fc3ff',hair:'#e9c46a',pony:1}},
- {id:'krowka',n:'Agent Krówka',from:'Kraków',r:'legendary',w:'camera',perk:'+12% critical hits (crits deal double damage)',mod:{crit:.12},look:{shirt:'#2b2b33',hair:'#6b3e1f',shades:1,scarf2:1}},
- {id:'kati',n:'Kati',from:'Budapest',r:'legendary',w:'steam',perk:'+20% XP and +50% diamond luck',mod:{xp:1.2,luck:1.5},look:{shirt:'#e86a9a',hair:'#e9c46a',pony:1}}
+ {id:'erzsi',n:'Erzsi néni',from:'Budapest',r:'epic',w:'bejgli',perk:'Takes 2 less damage per hit',mod:{armor:2},look:{shirt:'#2f7a55',kerchief:'#e03a2b',hair:'#cfc6bb'}},
+ {id:'feri',n:'Feri the tram driver',from:'Budapest',r:'epic',w:'ticket',perk:'Weapons recharge 15% faster',mod:{cd:.85},look:{shirt:'#1d3b66',cap:'#ffd21f',hair:'#555',mous:1}},
+ {id:'zofia',n:'Zofia',from:'Gdańsk',r:'epic',w:'amber',perk:'+20% weapon area',mod:{area:1.2},look:{shirt:'#4fc3ff',hair:'#e9c46a',pony:1}},
+ {id:'krowka',n:'Agent Krówka',from:'Kraków',r:'legendary',w:'candy',perk:'+12% critical hits (crits deal double damage)',mod:{crit:.12},look:{shirt:'#2b2b33',hair:'#6b3e1f',shades:1,scarf2:1}},
+ {id:'kati',n:'Kati',from:'Budapest',r:'legendary',w:'duck',perk:'+20% XP and +50% diamond luck',mod:{xp:1.2,luck:1.5},look:{shirt:'#e86a9a',hair:'#e9c46a',pony:1}}
 ];
 const chById=id=>CH.find(c=>c.id===id)||CH[0];
 const SHOP=[
@@ -246,7 +252,7 @@ const SHOP=[
  {id:'rev',n:'Babcia’s soup',d:'Revive once per night',max:1,c:200}
 ];
 const WD={
- pierogi:{n:'Pierogi Toss',d:'Throws hot pierogi at the nearest enemies.',u:n=>`${n} pierogi per throw`,evo:'Pierogi Storm',ed:'A non-stop storm of exploding pierogi.'},
+ pierogi:{sig:1,n:'Pierogi Toss',d:'Throws hot pierogi at the nearest enemies.',u:n=>`${n} pierogi per throw`,evo:'Pierogi Storm',ed:'A non-stop storm of exploding pierogi.'},
  paprika:{n:'Paprika Cloud',d:'A cloud of hot paprika burns everything around you.',u:n=>`bigger cloud (size ${n})`,evo:'Csípős Inferno',ed:'A huge, double-damage cloud that slows enemies.'},
  rubik:{n:'Rubik’s Cubes',d:'Cubes orbit around you and smash enemies.',u:n=>`${n} cubes`,evo:'The Solved Cube',ed:'Two rings of giant cubes spinning both ways.'},
  langos:{n:'Lángos Boomerang',d:'A greasy lángos flies out and comes back.',u:n=>`${n} lángos`,evo:'Golden Lángos',ed:'Huge golden lángos fly out in every direction.'},
@@ -255,7 +261,25 @@ const WD={
  paczek:{n:'Pączek Bombs',d:'Throws jam doughnuts that explode where they land.',u:n=>`${n} pączki per throw`,evo:'Fat Thursday',ed:'A rain of exploding pączki, all the time.'},
  pin:{n:'Rolling Pin',d:'A big swing in front of you. Grandma style.',u:n=>n<=3?`${n>=3?4:2} swing directions`:'longer swing',evo:'Babcia’s Fury',ed:'A full 360° spin, twice a second.'},
  camera:{n:'Spy Camera',d:'A blinding flash that hurts and slows enemies.',u:n=>`${n} flashes`,evo:'Spy Satellite',ed:'Flashes in four directions and freezes enemies.'},
- wave:{n:'Danube Wave',d:'A ring of river water pushes enemies away.',u:n=>`${n} waves`,evo:'Danube Flood',ed:'Giant waves much more often, double damage.'}
+ wave:{n:'Danube Wave',d:'A ring of river water pushes enemies away.',u:n=>`${n} waves`,evo:'Danube Flood',ed:'Giant waves much more often, double damage.'},
+ chili:{sig:1,n:'Chili Peppers',d:'Throws hot chili peppers that burst into fire.',u:n=>`${n} peppers per throw`,evo:'Paprika Meteors',ed:'A storm of chili peppers with huge fire bursts.'},
+ cubes:{sig:1,n:'Cube Throw',d:'Throws Rubik’s cubes that bounce from enemy to enemy.',u:n=>`${n} cubes per throw`,evo:'Speedcuber',ed:'Cubes fly non-stop and bounce 5 times.'},
+ donut:{sig:1,n:'Pączek Throw',d:'Throws jam doughnuts that explode on impact.',u:n=>`${n} pączki per throw`,evo:'Pączek Avalanche',ed:'Endless pączki with giant jam explosions.'},
+ bejgli:{sig:1,n:'Rolling Bejgli',d:'A heavy poppy-seed roll that rolls through 4 enemies.',u:n=>`${n} bejgli per throw`,evo:'Christmas Bejgli',ed:'Huge bejgli that roll through everything.'},
+ ticket:{sig:1,n:'Tram Tickets',d:'Very fast punched tickets that cut through 2 enemies.',u:n=>`${n} tickets per throw`,evo:'Monthly Pass Storm',ed:'A blizzard of tickets that cut through everything.'},
+ amber:{sig:1,n:'Baltic Amber',d:'Amber stones from Gdańsk that shatter into shards.',u:n=>`${n} stones per throw`,evo:'Amber Storm',ed:'Non-stop amber that shatters into 5 shards.'},
+ candy:{sig:1,n:'Sticky Krówki',d:'Polish fudge candies that hit and slow enemies.',u:n=>`${n} krówki per throw`,evo:'Sweet Trap',ed:'Non-stop krówki that freeze enemies in place.'},
+ duck:{sig:1,n:'Rubber Ducks',d:'Bath ducks that bounce between 3 enemies.',u:n=>`${n} ducks per throw`,evo:'Duck Army',ed:'An army of ducks bouncing 6 times each.'}
+};
+const TH={
+ chili:{dmg:8,cd:1,sp:420,r:9,pierce:0,fx:'splash',kb:60},
+ cubes:{dmg:9,cd:1,sp:470,r:8,pierce:0,fx:'bounce',b:2,kb:80},
+ donut:{dmg:9,cd:1.1,sp:380,r:9,pierce:0,fx:'boom',kb:60},
+ bejgli:{dmg:12,cd:1.2,sp:330,r:11,pierce:3,fx:'',kb:200},
+ ticket:{dmg:8,cd:.8,sp:660,r:7,pierce:1,fx:'',kb:40},
+ amber:{dmg:9,cd:1,sp:430,r:8,pierce:0,fx:'shards',kb:60},
+ candy:{dmg:9,cd:.95,sp:430,r:8,pierce:0,fx:'slow',kb:30},
+ duck:{dmg:8,cd:1.1,sp:420,r:9,pierce:0,fx:'bounce',b:3,kb:90}
 };
 const PD={
  turorudi:{n:'Túró Rudi',d:'+20 max HP and heal 20.'},
@@ -474,6 +498,13 @@ function kill(e){
  }
  if(G.gems.length>500){const i=G.gems.findIndex(g=>g.v&&!g.pull);if(i>=0){const v=G.gems[i].v;G.gems.splice(i,1);const o=G.gems.find(x=>x.v);if(o)o.v+=v}}
 }
+function thHit(s,e){const f=s.fx;
+ if(f==='splash')boom(s.x,s.y,(s.evo?62:34)*s.ar,s.dmg*.5,'#ff5a2a');
+ else if(f==='boom'){boom(s.x,s.y,(s.evo?72:46)*s.ar,s.dmg,'#ff7aa0');s.life=0;return true}
+ else if(f==='slow'){if(!e.boss){e.slow=s.evo?2:1.5;e.frozen=s.evo?1:0}else e.slow=.6}
+ else if(f==='shards'){for(let i=0;i<(s.evo?5:3);i++){const a=Math.random()*TAU;G.sh.push({k:'th',kind:'shard2',fx:'',x:s.x,y:s.y,vx:Math.cos(a)*380,vy:Math.sin(a)*380,r:5,ar:1,dmg:s.dmg*.45,kb:30,life:.45,pierce:0,bounce:0,hit:new Set([e]),rot:0})}}
+ if(f==='bounce'&&s.bounce>0){let best=null,bd=1e9;near(s.x,s.y,260,o=>{if(o===e||o.prop||s.hit.has(o))return;const d=(o.x-s.x)**2+(o.y-s.y)**2;if(d<bd){bd=d;best=o}});if(best){s.bounce--;const d=Math.sqrt(bd)||1,sp=Math.hypot(s.vx,s.vy);s.vx=(best.x-s.x)/d*sp;s.vy=(best.y-s.y)/d*sp;s.life=Math.max(s.life,.8);return true}}
+ return false}
 function burst(x,y,c,n){if(G.fx.length>260)return;for(let i=0;i<n;i++){const a=Math.random()*TAU,s=rnd(40,170);G.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(.3,.6),c})}}
 function boom(x,y,r,dmg,col){near(x,y,r+40,e=>{if(Math.hypot(e.x-x,e.y-y)<r+e.r){const d=Math.hypot(e.x-x,e.y-y)||1;hurt(e,dmg,(e.x-x)/d,(e.y-y)/d,120)}});G.fx.push({ring:1,x,y,r,t:.35,c:col||'#ffb36a'});burst(x,y,col||'#ffb36a',6)}
 function targets(n){const p=G.p;return G.en.filter(e=>!e.dead&&!e.prop).map(e=>[e,(e.x-p.x)**2+(e.y-p.y)**2]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>a[0])}
@@ -484,10 +515,11 @@ function weapons(dt){
  const p=G.p,I=G.inv;
  const ready=(k,cd)=>{G.cd[k]=(G.cd[k]===undefined?.3:G.cd[k])-dt;if(G.cd[k]<=0){G.cd[k]=cd;return true}return false};
  const fa=Math.atan2(p.fy,p.fx);
- if(I.pierogi){const w=wpn('pierogi');const n=1+w.amt;if(ready('pierogi',(w.evo?.22:.95)*w.cd)){const tg=targets(n);for(let i=0;i<n;i++){const e=tg.length?tg[i%tg.length]:null;const a=e?Math.atan2(e.y-p.y,e.x-p.x)+(i>=tg.length?rnd(-.3,.3):0):Math.random()*TAU;G.sh.push({k:'pierogi',x:p.x,y:p.y-10,vx:Math.cos(a)*440,vy:Math.sin(a)*440,r:8*w.ar,dmg:10*w.dm,life:1.4,pierce:(w.L>=5?1:0)+(w.L>=9?1:0)+(w.evo?2:0),hit:new Set(),boom:w.evo?40*w.ar:0})}}}
+ if(I.pierogi){const w=wpn('pierogi');const n=1+w.amt;if(ready('pierogi',(w.evo?.22:.85)*w.cd)){const tg=targets(n);for(let i=0;i<n;i++){const e=tg.length?tg[i%tg.length]:null;const a=e?Math.atan2(e.y-p.y,e.x-p.x)+(i>=tg.length?rnd(-.3,.3):0):Math.random()*TAU;G.sh.push({k:'pierogi',x:p.x,y:p.y-10,vx:Math.cos(a)*440,vy:Math.sin(a)*440,r:8*w.ar,dmg:11*w.dm,life:1.4,pierce:(w.L>=5?1:0)+(w.L>=9?1:0)+(w.evo?2:0),hit:new Set(),boom:w.evo?40*w.ar:0})}}}
+ for(const k in TH){if(!I[k])continue;const T=TH[k],w=wpn(k);if(ready(k,T.cd*(w.evo?.35:1)*w.cd)){const n=1+w.amt+(w.evo?2:0),tg=targets(n);for(let i=0;i<n;i++){const e=tg.length?tg[i%tg.length]:null;const a=e?Math.atan2(e.y-p.y,e.x-p.x)+(i>=tg.length?rnd(-.35,.35):0):Math.random()*TAU;G.sh.push({k:'th',kind:k,fx:T.fx,x:p.x,y:p.y-10,vx:Math.cos(a)*T.sp,vy:Math.sin(a)*T.sp,r:T.r*w.ar*(w.evo?1.3:1),ar:w.ar,dmg:T.dmg*w.dm,kb:T.kb,life:1.6,pierce:T.pierce+(w.L>=5?1:0)+(w.evo?2:0),bounce:(T.b||0)+(w.evo?3:0),hit:new Set(),rot:Math.random()*6,evo:w.evo})}}}
  if(I.paprika){const w=wpn('paprika');G.papR=58*w.ar*(1+.15*w.amt)*(w.evo?1.7:1);if(ready('paprika',(w.evo?.35:.5))){near(p.x,p.y,G.papR,e=>{if(Math.hypot(e.x-p.x,e.y-p.y)<G.papR+e.r){hurt(e,5*w.dm*(w.evo?2:1),0,0,0);if(w.evo)e.slow=.6}})}}else G.papR=0;
  if(I.rubik){const w=wpn('rubik');G.rubA+=(2.5+.1*w.L)*dt;G.cubes=[];const rings=w.evo?[[1,76],[-1,140]]:[[1,76]];for(const [dir,rad] of rings){const n=1+w.amt+(w.evo?2:0);for(let i=0;i<n;i++){const a=dir*G.rubA+i/n*TAU;const c={x:p.x+Math.cos(a)*rad*w.ar,y:p.y+Math.sin(a)*rad*w.ar,s:(w.evo?15:9)*w.ar,a};G.cubes.push(c);near(c.x,c.y,c.s+30,e=>{if(Math.hypot(e.x-c.x,e.y-c.y)<c.s+e.r&&(e.hit.rubik||0)<G.t){e.hit.rubik=G.t+.4;const d=Math.hypot(e.x-p.x,e.y-p.y)||1;hurt(e,11*w.dm,(e.x-p.x)/d,(e.y-p.y)/d,130)}})}}}else G.cubes=[];
- if(I.langos){const w=wpn('langos');if(ready('langos',1.7*w.cd)){const n=1+w.amt+(w.evo?3:0);for(let i=0;i<n;i++){const a=w.evo?fa+i/n*TAU:fa+(i-(n-1)/2)*.45;G.sh.push({k:'langos',x:p.x,y:p.y,vx:Math.cos(a)*470,vy:Math.sin(a)*470,r:15*w.ar*(w.evo?1.6:1),dmg:17*w.dm,life:3,out:.5+.02*w.L,pierce:999,hit:new Set(),back:0,rot:0,gold:w.evo})}}}
+ if(I.langos){const w=wpn('langos');if(ready('langos',1.7*w.cd)){const n=1+w.amt+(w.evo?3:0),t0=targets(1)[0],ba=t0?Math.atan2(t0.y-p.y,t0.x-p.x):fa;for(let i=0;i<n;i++){const a=w.evo?ba+i/n*TAU:ba+(i-(n-1)/2)*.45;G.sh.push({k:'langos',x:p.x,y:p.y,vx:Math.cos(a)*470,vy:Math.sin(a)*470,r:15*w.ar*(w.evo?1.6:1),dmg:17*w.dm,life:3,out:.5+.02*w.L,pierce:999,hit:new Set(),back:0,rot:0,gold:w.evo})}}}
  if(I.tram){const w=wpn('tram');if(ready('tram',(w.evo?2.2:4.5)*w.cd)){const n=w.evo?2:1+Math.floor(w.amt/2);sfx('tram');const tg=targets(6);for(let i=0;i<n;i++){const dir=w.evo?(i%2?1:-1):(Math.random()<.5?1:-1);const e=tg.length?tg[Math.floor(Math.random()*tg.length)]:null;G.trams.push({x:p.x-dir*(W/2+260),y:(e?e.y:p.y)+rnd(-30,30),vx:dir*860,w:200*Math.min(1.4,w.ar),h:54,dmg:60*w.dm,hit:new Set(),life:3})}}}
  if(I.steam){const w=wpn('steam');if(ready('steam',2.6*w.cd)){const vis=visibleEnemies();const n=(1+w.amt)*(w.evo?2:1);for(let i=0;i<n;i++){const e=vis.length?vis[Math.floor(Math.random()*vis.length)]:null;G.gey.push({x:e?e.x:p.x+rnd(-220,220),y:e?e.y:p.y+rnd(-180,180),r:50*w.ar*(w.evo?1.4:1),dmg:26*w.dm,t:.55,pool:w.evo})}}}
  if(I.paczek){const w=wpn('paczek');if(ready('paczek',(w.evo?.9:2.2)*w.cd)){const vis=visibleEnemies();const n=1+w.amt+(w.evo?4:0);for(let i=0;i<n;i++){const e=vis.length?vis[Math.floor(Math.random()*vis.length)]:null;const tx=e?e.x+rnd(-20,20):p.x+rnd(-250,250),ty=e?e.y+rnd(-20,20):p.y+rnd(-200,200);G.bombs.push({x0:p.x,y0:p.y,x1:tx,y1:ty,t:0,T:.6+Math.random()*.2,r:55*w.ar,dmg:30*w.dm})}}}
@@ -508,9 +540,10 @@ function update(dt){
  spawner(dt);buildGrid();weapons(dt);
  for(const s of G.sh){
   s.life-=dt;
+  if(s.k==='th')s.rot+=dt*(s.kind==='ticket'?22:s.kind==='bejgli'?14:9);
   if(s.k==='langos'){s.rot+=dt*14;s.out-=dt;if(s.out<=0){if(!s.back){s.back=1;s.hit.clear()}const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy)||1;s.vx=dx/d*580;s.vy=dy/d*580;if(d<24)s.life=0}}
   s.x+=s.vx*dt;s.y+=s.vy*dt;
-  near(s.x,s.y,s.r+50,e=>{if(s.life<=0||s.hit.has(e))return;if(Math.hypot(e.x-s.x,e.y-s.y)<s.r+e.r){s.hit.add(e);const d=Math.hypot(s.vx,s.vy)||1;hurt(e,s.dmg,s.vx/d,s.vy/d,s.k==='pierogi'?60:100);if(s.boom)boom(s.x,s.y,s.boom,s.dmg*.6,'#ffcf7a');if(s.pierce--<=0)s.life=0}});
+  near(s.x,s.y,s.r+50,e=>{if(s.life<=0||s.hit.has(e))return;if(Math.hypot(e.x-s.x,e.y-s.y)<s.r+e.r){s.hit.add(e);const d=Math.hypot(s.vx,s.vy)||1;hurt(e,s.dmg,s.vx/d,s.vy/d,s.kb||(s.k==='pierogi'?60:100));if(s.boom)boom(s.x,s.y,s.boom,s.dmg*.6,'#ffcf7a');if(s.k==='th'&&thHit(s,e))return;if(s.pierce--<=0)s.life=0}});
  }
  G.sh=G.sh.filter(s=>s.life>0);
  for(const t of G.trams){t.x+=t.vx*dt;t.life-=dt;near(t.x,t.y,t.w/2+30,e=>{if(t.hit.has(e))return;if(Math.abs(e.x-t.x)<t.w/2+e.r&&Math.abs(e.y-t.y)<t.h/2+e.r){t.hit.add(e);hurt(e,t.dmg,Math.sign(t.vx),0,300)}})}
@@ -576,7 +609,7 @@ function damage(n){
 /* ================= level up ================= */
 function levelUp(){
  const used=freeUsed(),pool=[];
- for(const k in WD){const L=G.inv[k]||0;if(L&&L<MAXW)pool.push([k,(k===G.sig?4.5:3)+(L>=6?2:0)]);else if(!L&&used<SLOTS)pool.push([k,1.2])}
+ for(const k in WD){if(WD[k].sig&&k!==G.sig)continue;const L=G.inv[k]||0;if(L&&L<MAXW)pool.push([k,(k===G.sig?4.5:3)+(L>=6?2:0)]);else if(!L&&used<SLOTS)pool.push([k,1.2])}
  for(const k in PD){const L=G.inv[k]||0;if(L&&L<MAXP)pool.push([k,1.6]);else if(!L&&used<SLOTS)pool.push([k,.9])}
  opts=[];const pl=pool.slice();
  while(opts.length<3&&pl.length){let s=0;for(const x of pl)s+=x[1];let r=Math.random()*s,i=0;for(;i<pl.length-1;i++){r-=pl[i][1];if(r<=0)break}opts.push(pl[i][0]);pl.splice(i,1)}
@@ -626,6 +659,7 @@ const buildHTML=()=>Object.keys(G.inv).map(k=>`<span>${svg(k)}${G.evo===k?WD[k].
 
 /* ================= sprites (items) ================= */
 const OL='#141826';
+const pathP=(c,pts)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()};
 function spr(w,h,fn){const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const g=c.getContext('2d');g.scale(2,2);g.translate(w/2,h/2);g.lineJoin='round';g.lineCap='round';fn(g);return c}
 const blit=(s,x,y,k)=>{k=k||1;const w=s.width/2*k,h=s.height/2*k;ctx.drawImage(s,x-w/2,y-h/2,w,h)};
 const glows={};
@@ -710,8 +744,19 @@ function drawEnemy(e){
 }
 
 
+/* ================= sprites (thrown) ================= */
+const SPT={
+ chili:spr(18,26,g=>{g.rotate(.3);g.fillStyle='#e03a2b';g.beginPath();g.moveTo(-4,-7);g.quadraticCurveTo(0,-10,4,-7);g.quadraticCurveTo(6,2,1,11);g.quadraticCurveTo(-1,12,-2,9);g.quadraticCurveTo(-6,0,-4,-7);g.fill();g.strokeStyle=OL;g.lineWidth=1.3;g.stroke();g.fillStyle='rgba(255,255,255,.55)';g.fillRect(-2,-5,1.3,7);g.strokeStyle='#2f8f4e';g.lineWidth=2.2;g.beginPath();g.moveTo(0,-8);g.quadraticCurveTo(1,-12,4,-12);g.stroke()}),
+ cubes:spr(20,20,g=>{g.fillStyle=OL;g.fillRect(-8,-8,16,16);const cols=['#e03a2b','#ffd21f','#2f8f4e','#2a6fdb','#fff','#f08a1c','#ffd21f','#e03a2b','#2a6fdb'];for(let i=0;i<3;i++)for(let j=0;j<3;j++){g.fillStyle=cols[i*3+j];g.fillRect(-7+i*5,-7+j*5,4,4)}}),
+ donut:spr(22,22,g=>{g.fillStyle='#b06a2a';circ(g,0,0,8.5);g.fill();g.fillStyle='#f4e7cf';g.beginPath();g.arc(0,-.5,8.5,Math.PI*1.05,-.05);g.quadraticCurveTo(4,2,0,1);g.quadraticCurveTo(-4,3,-8.4,-1);g.fill();g.fillStyle='#d6456b';circ(g,0,-4,2.4);g.fill();g.fillStyle='rgba(255,255,255,.6)';circ(g,-3,-5,1.2);g.fill();g.strokeStyle=OL;g.lineWidth=1.3;circ(g,0,0,8.5);g.stroke()}),
+ bejgli:spr(28,28,g=>{g.fillStyle='#b8742a';circ(g,0,0,11);g.fill();g.fillStyle='#e8c27a';circ(g,0,0,8.5);g.fill();g.strokeStyle='#3a3550';g.lineWidth=2;g.beginPath();for(let a=0;a<4.4*Math.PI;a+=.2){const r=1+a*.55;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.stroke();g.strokeStyle=OL;g.lineWidth=1.4;circ(g,0,0,11);g.stroke()}),
+ ticket:spr(22,16,g=>{g.fillStyle='#ffd21f';g.fillRect(-9,-5.5,18,11);g.fillStyle='#1d3b66';g.fillRect(-9,-3,18,2.4);g.fillStyle=OL;circ(g,4,2.8,1);g.fill();circ(g,6.8,2.8,1);g.fill();g.strokeStyle=OL;g.lineWidth=1.1;g.strokeRect(-9,-5.5,18,11)}),
+ amber:spr(20,20,g=>{g.fillStyle='#f0a020';pathP(g,[[0,-8],[7,-3],[6,5],[0,8],[-7,4],[-6,-4]]);g.fill();g.fillStyle='#ffd27a';pathP(g,[[0,-8],[7,-3],[0,0],[-6,-4]]);g.fill();g.fillStyle='rgba(150,70,0,.5)';pathP(g,[[0,0],[6,5],[0,8],[-7,4]]);g.fill();g.fillStyle='#fff';circ(g,-2.5,-4,1.3);g.fill();g.strokeStyle=OL;g.lineWidth=1.2;pathP(g,[[0,-8],[7,-3],[6,5],[0,8],[-7,4],[-6,-4]]);g.stroke()}),
+ shard2:spr(12,12,g=>{g.fillStyle='#ffb43a';pathP(g,[[0,-4],[4,0],[0,4],[-4,0]]);g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke()}),
+ candy:spr(28,16,g=>{g.fillStyle='#e03a2b';pathP(g,[[-6,0],[-12,-5],[-12,5]]);g.fill();pathP(g,[[6,0],[12,-5],[12,5]]);g.fill();g.fillStyle='#fbf4e6';rr(g,-7,-5,14,10,3);g.fill();g.fillStyle='#e03a2b';g.fillRect(-7,-1.4,14,2.8);g.strokeStyle=OL;g.lineWidth=1.1;rr(g,-7,-5,14,10,3);g.stroke()}),
+ duck:spr(24,22,g=>{g.fillStyle='#ffd21f';g.beginPath();g.ellipse(-1,3,9,6,0,0,TAU);g.fill();g.strokeStyle=OL;g.lineWidth=1.2;g.stroke();g.beginPath();circ(g,4,-4,5);g.fill();g.stroke();g.fillStyle='#f08a1c';pathP(g,[[8,-4.5],[12,-3],[8,-1.5]]);g.fill();g.fillStyle=OL;circ(g,5.5,-5.5,1);g.fill();g.strokeStyle='#e0b000';g.lineWidth=1.3;g.beginPath();g.moveTo(-6,3);g.quadraticCurveTo(-1,7,3,3);g.stroke()})
+};
 /* ================= drawing: bosses, elite, crate ================= */
-const pathP=(c,pts)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath()};
 const BIG={
  crate(c,e,f){blit(SP.crate,e.x,e.y-4);if(f){c.globalAlpha=.6;c.fillStyle='#fff';c.fillRect(e.x-16,e.y-14,32,24)}},
  grey(c,e,f){
@@ -867,7 +912,7 @@ function draw(){
  for(const f of G.flashes){const k=f.t/.25;ctx.fillStyle=`rgba(255,255,230,${.5*k})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.arc(p.x,p.y,f.R,f.a-f.half,f.a+f.half);ctx.closePath();ctx.fill()}
  for(const w of G.waves){if(w.delay>0)continue;const k=1-w.r/w.max;ctx.strokeStyle=`rgba(79,170,255,${.7*k})`;ctx.lineWidth=14;circ(ctx,w.x,w.y,w.r);ctx.stroke();ctx.strokeStyle=`rgba(230,250,255,${.8*k})`;ctx.lineWidth=3;circ(ctx,w.x,w.y,w.r+6);ctx.stroke()}
  for(const c of G.cubes){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.a*2);const s=c.s;ctx.fillStyle='#111';ctx.fillRect(-s,-s,s*2,s*2);const cols=['#e03a2b','#ffd21f','#2f8f4e','#2a6fdb','#fff','#f08a1c'];const q=s*2/3;for(let i=0;i<3;i++)for(let j=0;j<3;j++){ctx.fillStyle=cols[(i*3+j+Math.floor(c.a))%6];ctx.fillRect(-s+i*q+1,-s+j*q+1,q-2,q-2)}ctx.restore()}
- for(const s of G.sh){ctx.save();ctx.translate(s.x,s.y);if(s.k==='pierogi'){ctx.rotate(Math.atan2(s.vy,s.vx));const sc=s.r/8;ctx.scale(sc,sc);ctx.fillStyle=s.boom?'#ffd99a':'#f1dcb0';ctx.beginPath();ctx.arc(0,3,9,Math.PI,0);ctx.fill();ctx.fillStyle='#c9a66b';for(let i=0;i<4;i++)ctx.fillRect(-7+i*4,-5+Math.abs(i-1.5)*2,2,2)}else{ctx.rotate(s.rot);const r=s.r;ctx.fillStyle=s.gold?'#b88a10':'#c98a33';ctx.beginPath();ctx.ellipse(0,1,r,r*.7,0,0,TAU);ctx.fill();ctx.fillStyle=s.gold?'#ffd21f':'#e3a94e';ctx.beginPath();ctx.ellipse(0,0,r,r*.65,0,0,TAU);ctx.fill();ctx.fillStyle='#fbf4e6';ctx.beginPath();ctx.ellipse(0,0,r*.55,r*.32,0,0,TAU);ctx.fill()}ctx.restore()}
+ for(const s of G.sh){ctx.save();ctx.translate(s.x,s.y);if(s.k==='th'){ctx.rotate(s.rot);const sp=SPT[s.kind],k=(s.ar||1)*(s.evo?1.3:1);if(s.evo){ctx.globalCompositeOperation='lighter';ctx.drawImage(glowOf('#ffd21f'),-18*k,-18*k,36*k,36*k);ctx.globalCompositeOperation='source-over'}ctx.drawImage(sp,-sp.width/4*k,-sp.height/4*k,sp.width/2*k,sp.height/2*k)}else if(s.k==='pierogi'){ctx.rotate(Math.atan2(s.vy,s.vx));const sc=s.r/8;ctx.scale(sc,sc);ctx.fillStyle=s.boom?'#ffd99a':'#f1dcb0';ctx.beginPath();ctx.arc(0,3,9,Math.PI,0);ctx.fill();ctx.fillStyle='#c9a66b';for(let i=0;i<4;i++)ctx.fillRect(-7+i*4,-5+Math.abs(i-1.5)*2,2,2)}else{ctx.rotate(s.rot);const r=s.r;ctx.fillStyle=s.gold?'#b88a10':'#c98a33';ctx.beginPath();ctx.ellipse(0,1,r,r*.7,0,0,TAU);ctx.fill();ctx.fillStyle=s.gold?'#ffd21f':'#e3a94e';ctx.beginPath();ctx.ellipse(0,0,r,r*.65,0,0,TAU);ctx.fill();ctx.fillStyle='#fbf4e6';ctx.beginPath();ctx.ellipse(0,0,r*.55,r*.32,0,0,TAU);ctx.fill()}ctx.restore()}
  for(const b of G.bombs){const k=b.t/b.T,gx=b.x0+(b.x1-b.x0)*k,gy=b.y0+(b.y1-b.y0)*k,y=gy-Math.sin(k*Math.PI)*120;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(gx,gy,8,3,0,0,TAU);ctx.fill();ctx.fillStyle='#b06a2a';circ(ctx,gx,y,9);ctx.fill();ctx.fillStyle='#f4e7cf';ctx.beginPath();ctx.arc(gx,y-1,9,Math.PI,0);ctx.fill();ctx.fillStyle='#d6456b';circ(ctx,gx,y-4,2.5);ctx.fill()}
  for(const t of G.trams){ctx.save();ctx.translate(t.x,t.y);if(t.vx<0)ctx.scale(-1,1);const w=t.w,h=t.h;ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(-w/2+6,h/2-4,w,10);ctx.fillStyle=G.evo==='tram'?'#ffe96a':'#ffd21f';rr(ctx,-w/2,-h/2,w,h,10);ctx.fill();ctx.fillStyle='#e0b000';ctx.fillRect(-w/2,h/2-12,w,12);ctx.fillStyle='#1d3b66';for(let i=0;i<5;i++)ctx.fillRect(-w/2+12+i*(w-30)/5,-h/2+8,(w-30)/5-6,18);ctx.fillStyle='#fff6c0';ctx.fillRect(w/2-6,-8,6,16);ctx.fillStyle='#111';ctx.font='700 14px Rubik,sans-serif';ctx.fillText('2',-w/2+5,h/2-1);ctx.strokeStyle='#888';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-10,-h/2);ctx.lineTo(4,-h/2-16);ctx.lineTo(-16,-h/2-16);ctx.stroke();ctx.restore()}
  for(const b of G.eb){if(b.k==='fire'){ctx.fillStyle='#ff6a2a';circ(ctx,b.x,b.y,b.r);ctx.fill();ctx.fillStyle='#ffd21f';circ(ctx,b.x,b.y,b.r*.5);ctx.fill()}else{ctx.strokeStyle='#bfe9ff';ctx.lineWidth=2;circ(ctx,b.x,b.y,b.r);ctx.stroke();ctx.fillStyle='rgba(191,233,255,.3)';ctx.fill()}}

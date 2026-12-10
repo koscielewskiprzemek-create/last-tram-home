@@ -1,5 +1,7 @@
 # Last Tram Home
 
+## ▶ [PLAY THE GAME / ZAGRAJ](https://koscielewskiprzemek-create.github.io/last-tram-home/)
+
 A survivor-style browser game set in Budapest at night. You missed the last tram and must survive until the first tram at 05:00 (10 minutes).
 
 - Move: WASD / arrow keys, or drag on a phone. Weapons fire on their own.

@@ -140,7 +140,7 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #ffffff55}
 </div>
 
 <div class="scr on" id="hub"><div class="box">
- <div class="sky" id="sky"><h1>Last Tram Home</h1></div>
+ <div class="sky" id="sky"><h1>Last Tram Home</h1><span style="position:absolute;right:14px;top:10px;font-size:12px;color:#aab7d4;background:#0008;border-radius:6px;padding:2px 8px">v4 · every hero throws</span></div>
  <div class="bar"><span class="cur" id="cd"></span><span class="cur" id="cg"></span><span class="cur" id="cb"></span>
   <div class="tabs" id="tabs"><button data-t="play" class="on">Heroes</button><button data-t="box">Loot box</button><button data-t="shop">Shop</button><button data-t="how">How to play</button></div></div>
  <div class="pane on" id="t-play"><div class="go"><button class="big" id="go">Start the night</button><span id="selinfo" style="color:var(--mut)"></span></div><div class="chars" id="chars"></div></div>
@@ -1023,7 +1023,7 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 
 /* ================= loop ================= */
 function loop(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
+ now=performance.now();let dt=(now-last)/1000;last=now;if(!(dt>0))dt=0;if(dt>.05)dt=.05;
  try{if(G&&mode==='play')update(dt);draw();hud()}catch(err){console.error(err)}
  requestAnimationFrame(loop);
 }
